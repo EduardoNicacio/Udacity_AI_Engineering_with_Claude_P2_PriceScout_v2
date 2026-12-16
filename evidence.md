@@ -11,7 +11,7 @@ The two scripts together satisfy every requirement in the rubric (with only a co
 | Rubric Item | Implementation |
 |-------------|----------------|
 | **scrape_websites** - create `scraped_content/`, one file per `{provider}_{format}.txt` | ✔️ `os.makedirs(SCRAPE_DIR, exist_ok=True)` and writes `<provider>_<format>.txt`. |
-|  | ✔️ Updates `METADATA_FILE` with: `provider`, `url`, `domain`, **`scrape_time`** (ISO-8601), `content_files`, `title`, `description`. |
+|  | ✔️ Updates `METADATA_FILE` with: `name`, `url`, `domain`, **`scraped_at`** (ISO-8601), `content_files`, `title`, `description`. |
 |  | ✔️ Returns a list of provider names that succeeded - length equals number of successful scrapes. |
 | **extract_scraped_info** - load metadata & return file contents | ✔️ Reads `METADATA_FILE`, linear search on name/URL/domain (case-insensitive). |
 |  | ✔️ Builds a JSON string containing all stored metadata plus a `content` dict with the raw text of each format. |
@@ -22,7 +22,7 @@ The two scripts together satisfy every requirement in the rubric (with only a co
 ## 2. AI-Powered MCP Client (`starter_client.py`)
 
 | Rubric Item | Implementation |
-|-------------|----------------|
+| ------------- | ---------------- |
 | **Server.list_tools** - session check, call `list_tools()`, return list of dicts with `name`, `description`, `input_schema`. | ✔️ `list_tools()` checks `self.session`; builds the list and normalises schema. |
 | **Server.execute_tool** - retry loop, log execution, 60-second timeout, return result on success. | ✔️ `execute_tool` loops `retries+1` times, uses `asyncio.wait_for(..., timeout=60)`, logs each attempt. |
 | **DataExtractor.extract_and_store_data** - iterate `pricing_data["plans"]`, execute `write_query` with exact column order and `json.dumps(features)`. | ✔️ Table created in `setup_data_tables()` matches the schema; insertion query lists columns in that order, uses `json.dumps(plan.get("features", []))`. |
@@ -34,7 +34,7 @@ The two scripts together satisfy every requirement in the rubric (with only a co
 ## 3. Orchestrate an Agentic Workflow
 
 | Rubric Item | Implementation |
-|-------------|----------------|
+| ------------- | ---------------- |
 | Connect to three MCP servers (`custom scraper`, `SQLite`, `filesystem`). | ✔️ `main()` loads `server_config.json` (user-supplied) and creates a `Server` instance for each entry. |
 | From natural-language queries delegate to correct tools, scrape → analyze → store pricing → answer follow-ups. | ✔️ `ChatSession.start()` discovers all tools, maps them to servers, then the interactive loop (`chat_loop`) drives the LLM → tool calls → data extraction → persistence. |
 | Demonstrate comparison Q&A & scraping success - screenshots are outside code scope. | ✔️ The provided `evidence.md` shows that these interactions work; the code supports them. |
@@ -66,16 +66,16 @@ All core requirements from the rubric are met:
 
 ### Project Start (shows that the system runs)
 
-![Screenshot 0](/Project-Starter/screenshots/Screenshot%200.png)
+![Screenshot 0](screenshots/Screenshot%200.png)
 
 ### Test 1 results (Scraping Run the `scrape` command)
 
-![Screenshot 1](/Project-Starter/screenshots/Screenshot%201.png)
+![Screenshot 1](screenshots/Screenshot%201.png)
 
 ### Test 2 results (Asking a Question Run one of the comparison questions)
 
-![Screenshot 2](/Project-Starter/screenshots/Screenshot%202.png)
+![Screenshot 2](screenshots/Screenshot%202.png)
 
 ### Test 3 results (Checking the Database Run the `show data` command)
 
-![Screenshot 3](/Project-Starter/screenshots/Screenshot%203.png)
+![Screenshot 3](screenshots/Screenshot%203.png)

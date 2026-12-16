@@ -132,10 +132,10 @@ def scrape_websites(
 
             # Create metadata for this provider
             metadata = {
-                "provider": provider_name,
+                "name": provider_name,
                 "url": url,
                 "domain": domain,
-                "scrape_time": datetime.now().isoformat(),
+                "scraped_at": datetime.now().isoformat(),
                 "content_files": {},
                 "title": "",
                 "description": "",
@@ -181,14 +181,13 @@ def scrape_websites(
             logger.error(f"Error scraping {provider_name}: {e}")
             # Still create a metadata entry to track the attempt
             scraped_metadata[provider_name] = {
-                "provider": provider_name,
+                "name": provider_name,
                 "url": url,
                 "domain": urlparse(url).netloc,
-                "scrape_time": datetime.now().isoformat(),
+                "scraped_at": datetime.now().isoformat(),
                 "content_files": {},
                 "title": "",
                 "description": "",
-                "error": str(e),
             }
 
     # Write updated metadata to file
